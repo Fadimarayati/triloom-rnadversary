@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "triloom-rnadversary"
+version = "0.2.0"
+description = "Triloom RNAdversary: Adversarial counterfactual quartets, exact Wilson-Eulerian dinucleotide nulls, and shortcut-attribution benchmarks for RNA foundation models."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Bahjat Fadi Marayati, PhD", email = "314088199+Fadimarayati@users.noreply.github.com"}
+]
+keywords = [
+  "RNA-foundation-models",
+  "benchmark",
+  "counterfactual-evaluation",
+  "epistasis",
+  "Eulerian-shuffle",
+  "mechanistic-interpretability",
+  "shortcut-learning",
+  "mRNA",
+  "Triloom-Bio"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence"
+]
+dependencies = [
+  "numpy>=1.24"
+]
+
+[project.optional-dependencies]
+hf = ["torch>=2.1", "transformers>=4.38"]
+onnx = ["onnxruntime>=1.17"]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+rnadversary = "triloom_rnadversary.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

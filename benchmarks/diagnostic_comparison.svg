@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400">
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #17202a; }
+    .title { font-size: 16px; font-weight: 700; }
+    .sub { font-size: 12px; fill: #566573; }
+    .ax-lbl { font-size: 11px; fill: #34495e; font-weight: 600; }
+    .tick { font-size: 10px; fill: #5d6d7e; }
+    .grid { stroke: #eaecee; stroke-width: 1; stroke-dasharray: 3 3; }
+    .axis { stroke: #2c3e50; stroke-width: 1.25; fill: none; }
+  </style>
+  <rect x="0" y="0" width="920" height="400" fill="#ffffff" rx="10"/>
+  <text class="title" x="28" y="28">Triloom RNAdversary: Epistasis Rescue vs. Composition Shortcut Reliance</text>
+  <text class="sub" x="28" y="46">20 biological counterfactual quartets (d=1 disruption, d=2 epistatic rescue, exact Wilson-Eulerian dinucleotide null)</text>
+  <line class="grid" x1="66" y1="326.0" x2="496" y2="326.0"/>
+  <text class="tick" x="58" y="329.0" text-anchor="end">0%</text>
+  <line class="grid" x1="66" y1="263.5" x2="496" y2="263.5"/>
+  <text class="tick" x="58" y="266.5" text-anchor="end">25%</text>
+  <line class="grid" x1="66" y1="201.0" x2="496" y2="201.0"/>
+  <text class="tick" x="58" y="204.0" text-anchor="end">50%</text>
+  <line class="grid" x1="66" y1="138.5" x2="496" y2="138.5"/>
+  <text class="tick" x="58" y="141.5" text-anchor="end">75%</text>
+  <line class="grid" x1="66" y1="76.0" x2="496" y2="76.0"/>
+  <text class="tick" x="58" y="79.0" text-anchor="end">100%</text>
+  <polyline class="axis" points="66,76 66,326 496,326"/>
+  <rect x="86.8" y="301.0" width="20.0" height="25.0" fill="#d9534f" rx="2"/>
+  <rect x="108.8" y="324.0" width="20.0" height="2.0" fill="#e67e22" rx="2"/>
+  <rect x="130.8" y="88.5" width="20.0" height="237.5" fill="#0f9d58" rx="2"/>
+  <text class="tick" x="119.8" y="344" text-anchor="middle">Sign-Consistent Rescue</text>
+  <rect x="194.2" y="292.7" width="20.0" height="33.3" fill="#d9534f" rx="2"/>
+  <rect x="216.2" y="324.0" width="20.0" height="2.0" fill="#e67e22" rx="2"/>
+  <rect x="238.2" y="76.0" width="20.0" height="250.0" fill="#0f9d58" rx="2"/>
+  <text class="tick" x="227.2" y="344" text-anchor="middle">Stem Rescue (d=2)</text>
+  <rect x="301.8" y="324.0" width="20.0" height="2.0" fill="#d9534f" rx="2"/>
+  <rect x="323.8" y="324.0" width="20.0" height="2.0" fill="#e67e22" rx="2"/>
+  <rect x="345.8" y="126.0" width="20.0" height="200.0" fill="#0f9d58" rx="2"/>
+  <text class="tick" x="334.8" y="344" text-anchor="middle">uAUG/uORF Rescue</text>
+  <rect x="409.2" y="320.6" width="20.0" height="5.4" fill="#d9534f" rx="2"/>
+  <rect x="431.2" y="322.2" width="20.0" height="3.8" fill="#e67e22" rx="2"/>
+  <rect x="453.2" y="92.3" width="20.0" height="233.7" fill="#0f9d58" rx="2"/>
+  <text class="tick" x="442.2" y="344" text-anchor="middle">APC Contact P@L</text>
+  <rect x="564" y="76" width="132.7" height="105.0" fill="#e8f8f5" rx="4"/>
+  <text class="tick" x="572" y="92" fill="#0e6251" font-weight="700">Mechanistic Zone</text>
+  <line class="grid" x1="564" y1="326.0" x2="880" y2="326.0"/>
+  <text class="tick" x="556" y="329.0" text-anchor="end">0.00</text>
+  <text class="tick" x="564.0" y="344" text-anchor="middle">0.00</text>
+  <line class="grid" x1="564" y1="263.5" x2="880" y2="263.5"/>
+  <text class="tick" x="556" y="266.5" text-anchor="end">0.25</text>
+  <text class="tick" x="643.0" y="344" text-anchor="middle">0.25</text>
+  <line class="grid" x1="564" y1="201.0" x2="880" y2="201.0"/>
+  <text class="tick" x="556" y="204.0" text-anchor="end">0.50</text>
+  <text class="tick" x="722.0" y="344" text-anchor="middle">0.50</text>
+  <line class="grid" x1="564" y1="138.5" x2="880" y2="138.5"/>
+  <text class="tick" x="556" y="141.5" text-anchor="end">0.75</text>
+  <text class="tick" x="801.0" y="344" text-anchor="middle">0.75</text>
+  <line class="grid" x1="564" y1="76.0" x2="880" y2="76.0"/>
+  <text class="tick" x="556" y="79.0" text-anchor="end">1.00</text>
+  <text class="tick" x="880.0" y="344" text-anchor="middle">1.00</text>
+  <polyline class="axis" points="564,76 564,326 880,326"/>
+  <text class="ax-lbl" x="722.0" y="364" text-anchor="middle">Shortcut Reliance Index SRI (k-mer R² → Clever Hans)</text>
+  <text class="ax-lbl" transform="translate(526,201.0) rotate(-90)" text-anchor="middle">Epistatic Rescue Rate</text>
+  <circle cx="879.9" cy="301.0" r="7" fill="#d9534f" stroke="#ffffff" stroke-width="1.8"/>
+  <text class="tick" x="869.9" y="305.0" text-anchor="end" font-weight="600">CompositionShortcut</text>
+  <circle cx="749.2" cy="326.0" r="7" fill="#e67e22" stroke="#ffffff" stroke-width="1.8"/>
+  <text class="tick" x="759.2" y="330.0" text-anchor="start" font-weight="600">FirstOrderPWM</text>
+  <circle cx="714.4" cy="88.5" r="7" fill="#0f9d58" stroke="#ffffff" stroke-width="1.8"/>
+  <text class="tick" x="724.4" y="92.5" text-anchor="start" font-weight="600">ThermodynamicEnsemble</text>
+  <rect x="66" y="370" width="12" height="12" fill="#d9534f" rx="2"/>
+  <text class="tick" x="84" y="380">CompositionShortcut (k&lt;=2 Ridge)</text>
+  <rect x="341" y="370" width="12" height="12" fill="#e67e22" rx="2"/>
+  <text class="tick" x="359" y="380">FirstOrderPWM (Additive Site-Independent)</text>
+  <rect x="616" y="370" width="12" height="12" fill="#0f9d58" rx="2"/>
+  <text class="tick" x="634" y="380">ThermodynamicEnsemble (McCaskill + 43S Scan)</text>
+</svg>
