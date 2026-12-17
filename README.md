@@ -2,7 +2,7 @@
 
 **Adversarial Counterfactual Quartets, Exact Wilson–Eulerian Dinucleotide Nulls, and Shortcut-Attribution Benchmarks for RNA Foundation Models**
 
-*Developed by [Triloom Bio LLC](https://github.com/Fadimarayati)*
+*Developed by [Triloom Bio LLC](https://github.com/Fadimarayati)* · **Hugging Face Dataset:** [fadimarayati/triloom-rnadversary-quartets](https://huggingface.co/datasets/fadimarayati/triloom-rnadversary-quartets)
 
 ![Triloom RNAdversary Diagnostic Comparison](benchmarks/diagnostic_comparison.svg)
 
@@ -27,20 +27,25 @@ RNA foundation models (`RiNALMo`, `RNA-FM`, `ERNIE-RNA`, `UTR-LM`) and deep sequ
 
 ---
 
-## Reference Calibration Leaderboard (20 Curated Biological Quartets)
+## Live Empirical Leaderboard (Reference Ladder + 4 Published Open-Weights RNA Foundation Models)
 
-Running `rnadversary run --out-dir benchmarks` evaluates models across 20 biological quartets (80 sequences) with 2,000-resample non-parametric bootstrap 95% confidence intervals, **Dunn et al. Average Product Correction (`APC`)** contact precision (`P@L`), **Leave-One-Quartet-Out Ridge Shortcut Reliance Index (`SRI`)**, and **Eulerian Sensitivity Ratio (`ESR`)**:
+Running `rnadversary run --out-dir benchmarks --device mps --hf-model multimolecule/rnafm --hf-model multimolecule/rinalmo-micro --hf-model multimolecule/utrlm-mrl --hf-model multimolecule/splicebert` evaluates all 20 biological quartets (80 sequences) with 2,000-resample bootstrap 95% confidence intervals, **Dunn et al. Average Product Correction (`APC`)** contact precision (`P@L`), **Leave-One-Quartet-Out Ridge Shortcut Reliance Index (`SRI`)**, and **Eulerian Sensitivity Ratio (`ESR`)**:
 
-| Model | Epistatic Rescue Rate (95% CI) | Stem Rescue ($d=2$) | `uAUG`/uORF Rescue | APC Contact `P@L` | Shortcut Reliance (`SRI`) | Eulerian Sensitivity (`ESR`) |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **CompositionShortcut ($k \le 2$ Ridge)** | 10.0% (0.0%–25.0%) | 13.3% | 0.0% | 2.1% | **1.000** | **0.000** |
-| **FirstOrderPWM (Additive Site-Independent)** | 0.0% (0.0%–0.0%) | 0.0% | 0.0% | 1.5% | 0.586 | 2.211 |
-| **ThermodynamicEnsemble (McCaskill + 43S Scan)** | **95.0%** (85.0%–100.0%) | **100.0%** | **80.0%** | **93.5%** | **0.476** | **2.877** |
+| Model | Epistatic Rescue Rate (95% CI) | Stem Rescue ($d=2$) | `uAUG`/uORF Rescue | APC Contact `P@L` | Shortcut Reliance (`SRI` ↓) | Eulerian Sensitivity (`ESR` ↑) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **CompositionShortcut ($k \le 2$ Ridge)** *(Ref)* | 10.0% (0.0%–25.0%) | 13.3% | 0.0% | 2.1% | **1.000** | **0.000** |
+| **FirstOrderPWM (Additive Site-Independent)** *(Ref)* | 0.0% (0.0%–0.0%) | 0.0% | 0.0% | 1.5% | 0.586 | 2.211 |
+| **ThermodynamicEnsemble (McCaskill + 43S Scan)** *(Ref)* | **95.0% (85.0%–100.0%)** | **100.0%** | **80.0%** | **93.5%** | **0.476** | **2.877** |
+| **RNA-FM (99.5M)** (`multimolecule/rnafm`) | **30.0% (10.0%–50.0%)** | **40.0%** | 0.0% | 0.0% | 0.492 | 1.672 |
+| **RiNALMo-Micro (33M)** (`multimolecule/rinalmo-micro`) | **25.0% (5.0%–45.0%)** | **33.3%** | 0.0% | **17.5%** | 0.518 | **2.688** |
+| **UTR-LM (MRL)** (`multimolecule/utrlm-mrl`) | 0.0% (0.0%–0.0%) | 0.0% | 0.0% | 0.0% | 0.642 | 1.773 |
+| **SpliceBERT (19.4M)** (`multimolecule/splicebert`) | 0.0% (0.0%–0.0%) | 0.0% | 0.0% | 0.0% | 0.666 | 1.013 |
 
-### Key Diagnostic Signatures
-- **"Clever Hans" Composition Models** exhibit **`ESR = 0.000`** (to machine precision on exact Eulerian shuffles) and **`SRI = 1.000`**, with occasional accidental mononucleotide-balance hits when `G-C` $\to$ `C-C` $\to$ `C-G` restores `#G` and `#C` counts.
-- **First-Order Positional / Motif Models** are sensitive to sequence order (`ESR = 2.211`), yet exhibit **0.0% epistatic rescue** and near-zero `APC` contact precision because additive site-independent models carry zero second-order pairwise interaction terms.
-- **Biophysical Ensemble & Scanning Models** recover **100.0% of compensatory stem inversions** (including multibranch 3-way junctions) and **93.5% `APC`-corrected contact precision**.
+### Key Empirical Findings on Published RNA Foundation Models
+- **Zero-Shot Reading-Frame Blindness (`0.0%` `uAUG`/uORF Rescue Across All 4 Models):** Under masked pseudo-log-likelihood, even **`UTR-LM`** (trained directly on 5' UTRs) misses 100% of out-of-frame `uAUG` $\to$ in-frame stop-codon reading-frame rescue quartets.
+- **Partial Compensatory Stem Emergence in ncRNA Models:** **`RNA-FM` (99.5M)** recovers **40.0%** and **`RiNALMo-Micro` (33M)** recovers **33.3%** of $d=2$ compensatory Watson–Crick stem inversions (`SRI = 0.492–0.518`), clearly separating from additive baselines while remaining 60+ percentage points behind physical McCaskill thermodynamics (`100.0%`).
+- **Unsupervised Attention Contact Emergence:** **`RiNALMo-Micro`** is the only audited foundation model whose raw last-2-layer self-attention achieves non-trivial unsupervised **`APC Contact P@L = 17.5%`** alongside the highest neural Eulerian Sensitivity (**`ESR = 2.688`**).
+- **Elevated Composition Shortcuts in Splicing/UTR Pre-Training:** **`UTR-LM`** (`SRI = 0.642`) and **`SpliceBERT`** (`SRI = 0.666`) fail all compensatory stem and reading-frame rescues (`0.0%`) while exhibiting significantly stronger $k \le 2$ dinucleotide shortcut reliance.
 
 ---
 
