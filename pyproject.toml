@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "triloom-rnadversary"
-version = "0.2.0"
+version = "0.2.1"
 description = "Triloom RNAdversary: Adversarial counterfactual quartets, exact Wilson-Eulerian dinucleotide nulls, and shortcut-attribution benchmarks for RNA foundation models."
 readme = "README.md"
 license = {text = "MIT"}
@@ -39,7 +39,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-hf = ["torch>=2.1", "transformers>=4.38"]
+hf = ["torch>=2.1", "transformers>=4.38", "multimolecule>=0.2"]
 onnx = ["onnxruntime>=1.17"]
 dev = ["pytest>=7.4"]
 

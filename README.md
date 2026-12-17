@@ -1,5 +1,10 @@
 # Triloom RNAdversary
 
+[![CI](https://github.com/Fadimarayati/triloom-rnadversary/actions/workflows/ci.yml/badge.svg)](https://github.com/Fadimarayati/triloom-rnadversary/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![Hugging Face Dataset](https://img.shields.io/badge/🤗%20Dataset-triloom--rnadversary--quartets-yellow.svg)](https://huggingface.co/datasets/fadimarayati/triloom-rnadversary-quartets)
+
 **Adversarial Counterfactual Quartets, Exact Wilson–Eulerian Dinucleotide Nulls, and Shortcut-Attribution Benchmarks for RNA Foundation Models**
 
 *Developed by [Triloom Bio LLC](https://github.com/Fadimarayati)* · **Hugging Face Dataset:** [fadimarayati/triloom-rnadversary-quartets](https://huggingface.co/datasets/fadimarayati/triloom-rnadversary-quartets)
