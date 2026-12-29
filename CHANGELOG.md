@@ -4,6 +4,13 @@ All notable changes to **Triloom RNAdversary** are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.2] - 2026-12-29
+
+### Added
+- Added live-executed Google Colab quickstart notebook at `notebooks/rnadversary_quickstart.ipynb` covering exact Wilson–Eulerian 16-dinucleotide null generation, 20-quartet invariant verification, 3-model diagnostic calibration ladder execution, and Hugging Face Dataset / RNA-FM auditing snippets.
+- Added `Open in Colab` badge to `README.md` and synchronized the Hugging Face Dataset Card (`fadimarayati/triloom-rnadversary-quartets`) and curated Triloom Bio HF Collection.
+- Added automated notebook schema & executed-output validation tests in `tests/test_rnadversary.py`.
+
 ## [0.2.1] - 2026-12-16
 
 ### Added

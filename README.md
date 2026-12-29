@@ -4,6 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![Hugging Face Dataset](https://img.shields.io/badge/🤗%20Dataset-triloom--rnadversary--quartets-yellow.svg)](https://huggingface.co/datasets/fadimarayati/triloom-rnadversary-quartets)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Fadimarayati/triloom-rnadversary/blob/main/notebooks/rnadversary_quickstart.ipynb)
 
 **Adversarial Counterfactual Quartets, Exact Wilson–Eulerian Dinucleotide Nulls, and Shortcut-Attribution Benchmarks for RNA Foundation Models**
 
@@ -109,8 +110,9 @@ src/triloom_rnadversary/
     reference_models.py      CompositionShortcut, FirstOrderPWM, and ThermodynamicEnsemble
     huggingface_adapter.py   Masked-PLL & multi-head attention adapter for HF RNA FMs
 docs/methodology.md          Mathematical derivations (BEST theorem, APC, LOQO ridge SRI)
+notebooks/                   Executed Google Colab quickstart (`rnadversary_quickstart.ipynb`)
 benchmarks/                  Reproducible JSON report, 20-quartet dataset, leaderboard & SVG
-tests/test_rnadversary.py    Chi-squared uniformity proof & 3-model separation test suite
+tests/test_rnadversary.py    Chi-squared uniformity proof, notebook validation & separation tests
 ```
 
 ## License
