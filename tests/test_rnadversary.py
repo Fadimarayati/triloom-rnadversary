@@ -4,8 +4,12 @@ from __future__ import annotations
 
 from collections import Counter
 from itertools import permutations
+import json
+from pathlib import Path
 import unittest
 import numpy as np
+
+import triloom_rnadversary
 
 from triloom_rnadversary.adapters import (
     CompositionShortcutModel,
@@ -114,6 +118,28 @@ class TestQuartetEpistasisAndCalibrationLadder(unittest.TestCase):
         self.assertEqual(apc_p, 1.0)
         corrected = apply_apc_correction(corrupted)
         self.assertEqual(corrected.shape, (n, n))
+
+
+class TestQuickstartNotebookIntegrity(unittest.TestCase):
+    """Validate nbformat 4 schema, executed outputs, and Python syntax in the Colab quickstart notebook."""
+
+    def test_rnadversary_quickstart_notebook_schema_and_outputs(self) -> None:
+        self.assertEqual(triloom_rnadversary.__version__, "0.2.2")
+        nb_path = Path(__file__).resolve().parents[1] / "notebooks" / "rnadversary_quickstart.ipynb"
+        self.assertTrue(nb_path.exists(), f"Missing quickstart notebook: {nb_path}")
+        nb = json.loads(nb_path.read_text(encoding="utf-8"))
+        self.assertEqual(nb.get("nbformat"), 4)
+        self.assertGreaterEqual(nb.get("nbformat_minor", 0), 0)
+
+        code_cells = [c for c in nb["cells"] if c.get("cell_type") == "code"]
+        self.assertGreaterEqual(len(code_cells), 4)
+        executed_cells = [c for c in code_cells if c.get("outputs")]
+        self.assertGreaterEqual(len(executed_cells), 3)
+
+        # Ensure every Python code cell parses cleanly with zero syntax errors
+        for idx, cell in enumerate(code_cells):
+            src = "".join(cell.get("source", []))
+            compile(src, f"rnadversary_quickstart.ipynb#cell-{idx}", "exec")
 
 
 if __name__ == "__main__":

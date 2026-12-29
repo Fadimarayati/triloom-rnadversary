@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use Triloom RNAdversary or its counterfactual quartet benchmark in your research, please cite it as below."
 title: "Triloom RNAdversary: Adversarial Counterfactual Quartets, Exact Wilson-Eulerian Dinucleotide Nulls, and Shortcut-Attribution Benchmarks for RNA Foundation Models"
 type: software
-version: "0.2.1"
-date-released: "2026-12-16"
+version: "0.2.2"
+date-released: "2026-12-29"
 license: MIT
 repository-code: "https://github.com/Fadimarayati/triloom-rnadversary"
 url: "https://huggingface.co/datasets/fadimarayati/triloom-rnadversary-quartets"
